@@ -34,6 +34,13 @@ A model prediction made on Tuesday must not use it, even though its event date
 is Monday. Joining on event time alone silently leaks information from the
 future.
 
+| | Event-time-only | Dual-clock (`knownAt`) |
+| --- | --- | --- |
+| Eligibility check | `event_time <= t` (plus entity key and window) | `event_time <= t` **and** `known_time <= t - safety_lag` (plus entity key and window) |
+| What it asks | Did the fact happen by prediction time `t`? | Did the fact happen by `t`, and had it actually arrived by `t`? |
+| What leaks | Facts that happened before `t` but only became available after `t` | Nothing on either clock: late-arriving facts are excluded until they are known |
+| When they disagree | A fact with `event_time <= t` but `known_time > t - safety_lag` is included | The same fact is excluded from the row at `t` and becomes eligible only for later prediction times |
+
 ## Install
 
 From GitHub:
