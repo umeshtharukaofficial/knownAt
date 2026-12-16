@@ -13,6 +13,7 @@ reference:
       - pit_count
       - pit_min
       - pit_max
+      - pit_first
       - pit_last
   - title: tidymodels
     contents:

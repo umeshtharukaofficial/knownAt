@@ -1,5 +1,7 @@
 # knownAt (development version)
 
+* Adds `pit_first(column, window, na_rm, tie_by)` for earliest known value
+  features with deterministic tie-breaking matching `pit_last()`.
 * Much faster builds on large inputs: key canonicalisation is vectorised and
   the duplicate-row audit uses data.table when it is installed. On simulated
   data with 1,000,000 events and 10,000 spine rows, `pit_build()` drops from

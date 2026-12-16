@@ -50,7 +50,7 @@ validate_feature_specs <- function(features, view, spine_names) {
         )
       }
     }
-    if (identical(feature$op, "last")) {
+    if (feature$op %in% c("first", "last")) {
       values <- view$data[[feature$column]]
       if (!is.atomic(values) || !is.null(dim(values)) || is.raw(values)) {
         knownat_abort(
@@ -179,6 +179,7 @@ empty_feature_vector <- function(feature, source, n) {
     mean = rep(NA_real_, n),
     min = rep(NA_real_, n),
     max = rep(NA_real_, n),
+    first = typed_missing(source[[feature$column]], n),
     last = typed_missing(source[[feature$column]], n),
     knownat_abort(sprintf("Unknown feature operation `%s`.", feature$op))
   )
@@ -207,8 +208,8 @@ aggregate_numeric_feature <- function(values, op, na_rm) {
   )
 }
 
-resolve_last_index <- function(indices, feature, view, event_seconds,
-                               known_seconds, feature_name, spine_row) {
+resolve_ordered_index <- function(indices, feature, view, event_seconds,
+                                  known_seconds, feature_name, spine_row) {
   if (!length(indices)) {
     return(NA_integer_)
   }
@@ -220,10 +221,14 @@ resolve_last_index <- function(indices, feature, view, event_seconds,
     }
   }
 
-  max_event <- max(event_seconds[indices])
-  indices <- indices[event_seconds[indices] == max_event]
-  max_known <- max(known_seconds[indices])
-  indices <- indices[known_seconds[indices] == max_known]
+  is_first <- identical(feature$op, "first")
+  extrema <- if (is_first) min else max
+  label <- if (is_first) "earliest" else "latest"
+
+  target_event <- extrema(event_seconds[indices])
+  indices <- indices[event_seconds[indices] == target_event]
+  target_known <- extrema(known_seconds[indices])
+  indices <- indices[known_seconds[indices] == target_known]
   if (length(indices) == 1L) {
     return(indices)
   }
@@ -232,8 +237,9 @@ resolve_last_index <- function(indices, feature, view, event_seconds,
   if (is.null(tie_name)) {
     knownat_abort(
       sprintf(
-        "Feature `%s` has an unresolved latest-row tie at spine row %s; supply `tie_by` or `row_id`.",
+        "Feature `%s` has an unresolved %s-row tie at spine row %s; supply `tie_by` or `row_id`.",
         feature_name,
+        label,
         spine_row
       ),
       class = "knownat_tie_error"
@@ -243,14 +249,15 @@ resolve_last_index <- function(indices, feature, view, event_seconds,
   if (anyNA(tie_values)) {
     knownat_abort(
       sprintf(
-        "Tie column `%s` is missing for the latest candidates of feature `%s`.",
+        "Tie column `%s` is missing for the %s candidates of feature `%s`.",
         tie_name,
+        label,
         feature_name
       ),
       class = "knownat_tie_error"
     )
   }
-  ordered <- order(tie_values, decreasing = TRUE, method = "radix")
+  ordered <- order(tie_values, decreasing = !is_first, method = "radix")
   top <- tie_values[ordered[[1L]]]
   if (sum(tie_values == top) != 1L) {
     knownat_abort(
@@ -312,7 +319,8 @@ new_build_plan <- function(view, at_name, by_name, features,
 #' @param view A [pit_view()] object.
 #' @param at Bare prediction-time column name in `spine`, or one string.
 #' @param features A named list of specifications created by `pit_sum()`,
-#'   `pit_mean()`, `pit_count()`, `pit_min()`, `pit_max()`, or `pit_last()`.
+#'   `pit_mean()`, `pit_count()`, `pit_min()`, `pit_max()`, `pit_first()`, or
+#'   `pit_last()`.
 #' @param by Bare entity-key column in `spine`, or one string. Defaults to the
 #'   view's key column name.
 #' @param safety_lag Non-negative fixed duration subtracted from each prediction
@@ -471,8 +479,8 @@ pit_build <- function(spine, view, at, features, by = NULL, safety_lag = 0,
           feature$op,
           feature$na_rm
         )
-      } else if (identical(feature$op, "last")) {
-        last_index <- resolve_last_index(
+      } else if (feature$op %in% c("first", "last")) {
+        selected_index <- resolve_ordered_index(
           indices,
           feature,
           build_view,
@@ -481,8 +489,8 @@ pit_build <- function(spine, view, at, features, by = NULL, safety_lag = 0,
           names(features)[[j]],
           i
         )
-        if (!is.na(last_index)) {
-          feature_output[[j]][i] <- source[[feature$column]][last_index]
+        if (!is.na(selected_index)) {
+          feature_output[[j]][i] <- source[[feature$column]][selected_index]
         }
       }
     }

@@ -114,6 +114,33 @@ pit_last <- function(column, window = NULL, na_rm = FALSE, tie_by = NULL) {
   )
 }
 
+#' Define an earliest-known historical feature
+#'
+#' Chooses the eligible row with the smallest event time, then known time, then
+#' `tie_by`. If the earliest event and known times are tied without a usable
+#' tie-break column, the build fails instead of depending on input row order.
+#'
+#' @inheritParams pit_last
+#' @return A feature specification for [pit_build()].
+#' @examples
+#' pit_first(channel, tie_by = transaction_id)
+#' @export
+pit_first <- function(column, window = NULL, na_rm = FALSE, tie_by = NULL) {
+  tie_expr <- substitute(tie_by)
+  tie_name <- if (is.null(tie_expr)) {
+    NULL
+  } else {
+    capture_feature_column(tie_expr, "tie_by", allow_null = TRUE)
+  }
+  new_pit_feature(
+    "first",
+    capture_feature_column(substitute(column), "column"),
+    window,
+    na_rm,
+    tie_name
+  )
+}
+
 #' @export
 print.pit_feature <- function(x, ...) {
   label <- if (identical(x$op, "count")) {
