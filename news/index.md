@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Document the fields returned by pit_explain (closes
+  [\#83](https://github.com/umeshtharukaofficial/knownAt/issues/83)).
+
 - Show how safety lag changes quick-start eligibility (closes
   [\#82](https://github.com/umeshtharukaofficial/knownAt/issues/82)).
 
