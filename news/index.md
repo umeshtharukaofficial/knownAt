@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Test distinct counts with missing values (closes
+  [\#79](https://github.com/umeshtharukaofficial/knownAt/issues/79)).
+
 - Test Python recency with empty and future-only events (closes
   [\#78](https://github.com/umeshtharukaofficial/knownAt/issues/78)).
 
