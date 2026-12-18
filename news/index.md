@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Test Python recency with empty and future-only events (closes
+  [\#78](https://github.com/umeshtharukaofficial/knownAt/issues/78)).
+
 - Add runnable minimum and maximum quick-start examples (closes
   [\#76](https://github.com/umeshtharukaofficial/knownAt/issues/76)).
 
