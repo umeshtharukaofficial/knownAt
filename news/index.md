@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Show how safety lag changes quick-start eligibility (closes
+  [\#82](https://github.com/umeshtharukaofficial/knownAt/issues/82)).
+
 - Compare knownAt and Featuretools cutoff time handling (closes
   [\#80](https://github.com/umeshtharukaofficial/knownAt/issues/80)).
 

@@ -215,8 +215,17 @@ event_time &gt; t - window       # when a window is supplied</code></pre>
 <span><span class="fu"><a href="reference/pit_audit.html">pit_audit</a></span><span class="op">(</span><span class="va">training</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/pit_explain.html">pit_explain</a></span><span class="op">(</span><span class="va">training</span><span class="op">)</span></span></code></pre></div>
 <p>The <code>1000</code> transaction is excluded from the first label row because it was not known until January 5. It becomes eligible for the second label row.</p>
-<p>To get the smallest and largest eligible amounts per customer, use <code><a href="reference/pit_features.html">pit_min()</a></code> and <code><a href="reference/pit_features.html">pit_max()</a></code> with the tables above:</p>
+<div class="section level3">
+<h3 id="allow-for-processing-delay">Allow for processing delay<a class="anchor" aria-label="anchor" href="#allow-for-processing-delay"></a>
+</h3>
+<p>A safety lag moves the known-time cutoff back from the prediction time. Using the tables above, a two-day lag excludes the January 4 transaction from the first prediction even though it was loaded that morning:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lagged</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/pit_build.html">pit_build</a></span><span class="op">(</span><span class="va">labels</span>, <span class="va">tx</span>, at <span class="op">=</span> <span class="va">prediction_time</span>, safety_lag <span class="op">=</span> <span class="st">"2 days"</span>,</span>
+<span>                    features <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>spend <span class="op">=</span> <span class="fu"><a href="reference/pit_features.html">pit_sum</a></span><span class="op">(</span><span class="va">amount</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">lagged</span><span class="op">$</span><span class="va">spend</span></span>
+<span><span class="co"># [1] 10 40  0</span></span></code></pre></div>
+<p>This leaves time for records to reach the modelling system. To get the smallest and largest eligible amounts per customer, use <code><a href="reference/pit_features.html">pit_min()</a></code> and <code><a href="reference/pit_features.html">pit_max()</a></code> with the tables above:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ranges</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/pit_build.html">pit_build</a></span><span class="op">(</span><span class="va">labels</span>, <span class="va">tx</span>, at <span class="op">=</span> <span class="va">prediction_time</span>, features <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  smallest <span class="op">=</span> <span class="fu"><a href="reference/pit_features.html">pit_min</a></span><span class="op">(</span><span class="va">amount</span><span class="op">)</span>,</span>
 <span>  largest <span class="op">=</span> <span class="fu"><a href="reference/pit_features.html">pit_max</a></span><span class="op">(</span><span class="va">amount</span><span class="op">)</span></span>
@@ -227,6 +236,7 @@ event_time &gt; t - window       # when a window is supplied</code></pre>
 <span><span class="co"># 2       10    1000</span></span>
 <span><span class="co"># 3        7       7</span></span></code></pre></div>
 <p>The minimum shows the lowest observed amount; the maximum highlights peaks.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="what-is-in-030">What is in 0.3.0<a class="anchor" aria-label="anchor" href="#what-is-in-030"></a>
@@ -299,7 +309,7 @@ event_time &gt; t - window       # when a window is supplied</code></pre>
 <div class="section level2">
 <h2 id="development">Development<a class="anchor" aria-label="anchor" href="#development"></a>
 </h2>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">test</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>CI runs R-CMD-check on macOS, Windows and Ubuntu (R devel, release and oldrel-1), pkgdown, and Python 3.10-3.13. <code>R CMD check --as-cran</code> on the CRAN submission (0.2.1): 0 errors, 0 warnings, 1 NOTE (new submission).</p>
@@ -318,7 +328,7 @@ event_time &gt; t - window       # when a window is supplied</code></pre>
 <h2 id="python">Python<a class="anchor" aria-label="anchor" href="#python"></a>
 </h2>
 <p>A Python port lives in <a href="https://github.com/umeshtharukaofficial/knownAt/tree/main/python" class="external-link"><code>python/</code></a> in this repository:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">pip</span> install knownat</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="ex">pip</span> install knownat</span></code></pre></div>
 <p>It mirrors the R semantics: <code>pit_view</code>, <code>pit_build</code>, <code>pit_sum</code>, <code>pit_mean</code>, <code>pit_count</code>, <code>pit_min</code>, <code>pit_max</code>, <code>pit_first</code> and <code>pit_last</code> for pandas, with the same dual-clock eligibility rule and audit diagnostics.</p>
 </div>
 </div>
