@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Add a Python example for backfilled lab results (closes
+  [\#64](https://github.com/umeshtharukaofficial/knownAt/issues/64)).
+
 - Document the Python development test setup (closes
   [\#85](https://github.com/umeshtharukaofficial/knownAt/issues/85)).
 
