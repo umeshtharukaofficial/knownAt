@@ -2,12 +2,17 @@
 
 ## knownAt (development version)
 
+- Add runnable minimum and maximum quick-start examples (closes
+  [\#76](https://github.com/umeshtharukaofficial/knownAt/issues/76)).
+
 - Python terminal tool: `knownat build`, `knownat audit`,
   `knownat doctor`, `knownat dashboard` (single-file HTML),
   `scan --fail-over` exit codes. Python 0.3.2.
+
 - Python data quality checks (closes
   [\#67](https://github.com/umeshtharukaofficial/knownAt/issues/67)).
   Python 0.3.1.
+
 - Real-data replication on UCI Online Retail (research/).
 
 ## knownAt 0.3.0

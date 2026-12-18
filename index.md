@@ -123,6 +123,28 @@ The `1000` transaction is excluded from the first label row because it
 was not known until January 5. It becomes eligible for the second label
 row.
 
+To get the smallest and largest eligible amounts per customer, use
+[`pit_min()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_features.md)
+and
+[`pit_max()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_features.md)
+with the tables above:
+
+``` r
+
+ranges <- pit_build(labels, tx, at = prediction_time, features = list(
+  smallest = pit_min(amount),
+  largest = pit_max(amount)
+))
+ranges[c("smallest", "largest")]
+#   smallest largest
+# 1       10      30
+# 2       10    1000
+# 3        7       7
+```
+
+The minimum shows the lowest observed amount; the maximum highlights
+peaks.
+
 ## What is in 0.3.0
 
 - **Feature specs**: `pit_sum`, `pit_mean`, `pit_count`, `pit_min`,
