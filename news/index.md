@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Document the Python development test setup (closes
+  [\#85](https://github.com/umeshtharukaofficial/knownAt/issues/85)).
+
 - Add a runnable DuckDB example (closes
   [\#84](https://github.com/umeshtharukaofficial/knownAt/issues/84)).
 

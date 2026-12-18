@@ -50,3 +50,19 @@ Use
 [Discussions](https://github.com/umeshtharukaofficial/knownAt/discussions)
 for questions and ideas, and issues for bugs and concrete feature
 requests.
+
+## Running Python tests
+
+From a clean checkout, create a virtual environment and install the
+Python package in editable mode with its development dependencies:
+
+``` R
+cd python
+python3 -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install -e '.[dev]'
+python -m pytest -q
+```
+
+The `dev` extra includes pytest and the optional DuckDB and Polars
+backends used by the test suite.

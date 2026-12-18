@@ -70,6 +70,16 @@
 <h2 id="questions">Questions<a class="anchor" aria-label="anchor" href="#questions"></a></h2>
 <p>Use <a href="https://github.com/umeshtharukaofficial/knownAt/discussions" class="external-link">Discussions</a> for questions and ideas, and issues for bugs and concrete feature requests.</p>
 </div>
+<div class="section level2">
+<h2 id="running-python-tests">Running Python tests<a class="anchor" aria-label="anchor" href="#running-python-tests"></a></h2>
+<p>From a clean checkout, create a virtual environment and install the Python package in editable mode with its development dependencies:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>cd python</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>python3 <span class="sc">-</span>m venv .venv</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>source .venv<span class="sc">/</span>bin<span class="sc">/</span>activate  <span class="co"># Windows: .venv\Scripts\activate</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>python <span class="sc">-</span>m pip install <span class="sc">-</span>e <span class="st">'.[dev]'</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>python <span class="sc">-</span>m pytest <span class="sc">-</span>q</span></code></pre></div>
+<p>The <code>dev</code> extra includes pytest and the optional DuckDB and Polars backends used by the test suite.</p>
+</div>
 </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
