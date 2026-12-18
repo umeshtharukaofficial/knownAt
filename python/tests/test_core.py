@@ -3,8 +3,7 @@ import pandas as pd
 import pytest
 
 from knownat import (KnownAtError, pit_build, pit_count, pit_first, pit_last,
-                     pit_mean,
-                     pit_sum, pit_view)
+                     pit_max, pit_mean, pit_min, pit_sum, pit_view)
 
 
 def make():
@@ -24,6 +23,42 @@ def make():
             ["2026-01-10", "2026-01-25", "2026-01-10", "2026-01-10"]),
     })
     return view, spine
+
+
+def all_features():
+    return {"n": pit_count(), "total": pit_sum("amount"),
+            "avg": pit_mean("amount"), "low": pit_min("amount"),
+            "high": pit_max("amount"), "first": pit_first("amount"),
+            "last": pit_last("amount")}
+
+
+def test_empty_spine_retains_feature_columns():
+    view, spine = make()
+    features = all_features()
+    res = pit_build(spine.iloc[:0], view, at="at", features=features)
+    assert len(res) == 0
+    assert list(res.columns) == [*spine.columns, *features]
+    assert res.audit["candidate_pairs"] == 0
+
+
+@pytest.mark.parametrize("empty_source", [True, False])
+def test_no_eligible_events(empty_source):
+    events = pd.DataFrame({
+        "id": [1, 1],
+        "event": pd.to_datetime(["2026-01-01", "2026-01-12"]),
+        "known": pd.to_datetime(["2026-01-12", "2026-01-01"]),
+        "amount": [10.0, 20.0],
+    })
+    view = pit_view(events.iloc[:0] if empty_source else events,
+                    key="id", event_time="event", known_time="known")
+    spine = pd.DataFrame({"id": [1], "at": pd.to_datetime(["2026-01-10"])})
+    res = pit_build(spine, view, at="at", features=all_features())
+    assert res["n"].tolist() == [0]
+    assert res["total"].tolist() == [0.0]
+    assert res[["avg", "low", "high", "first", "last"]].isna().all().all()
+    excluded = 0 if empty_source else 1
+    assert res.audit["excluded_not_known_pairs"] == excluded
+    assert res.audit["excluded_future_event_pairs"] == excluded
 
 
 def test_dual_clock_excludes_late_arriving():

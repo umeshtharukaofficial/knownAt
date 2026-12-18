@@ -47,6 +47,11 @@ print(result.audit)
 
 ## Features
 
+An empty spine returns zero rows with all requested feature columns.
+If a spine row has no eligible events, count is 0 and sum is 0.0.
+Mean, min, max, first and last are NaN. This also applies when the view
+is empty or each event misses either the event-time or known-time cutoff.
+
 `pit_sum`, `pit_mean`, `pit_count`, `pit_min`, `pit_max`, `pit_first`,
 `pit_last`,
 each with an optional lookback `window` (`"30 days"`, seconds, or
