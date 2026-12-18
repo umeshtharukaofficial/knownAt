@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Add a runnable DuckDB example (closes
+  [\#84](https://github.com/umeshtharukaofficial/knownAt/issues/84)).
+
 - Document the fields returned by pit_explain (closes
   [\#83](https://github.com/umeshtharukaofficial/knownAt/issues/83)).
 
