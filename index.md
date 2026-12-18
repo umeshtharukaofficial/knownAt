@@ -48,6 +48,17 @@ leaks information from the future.
 | What leaks | Facts that happened before `t` but only became available after `t` | Nothing on either clock: late-arriving facts are excluded until they are known |
 | When they disagree | A fact with `event_time <= t` but `known_time > t - safety_lag` is included | The same fact is excluded from the row at `t` and becomes eligible only for later prediction times |
 
+### Comparing with Featuretools
+
+|  | knownAt | Featuretools `cutoff_time` |
+|----|----|----|
+| Time filtering | Requires both event time and known time to meet the prediction cutoff, with optional safety lag. | Filters by the configured time index at the cutoff; `include_cutoff_time` controls whether the boundary is included. |
+| Late arrivals | Explicitly excludes rows not yet known at prediction time. | Configure time indexes and availability rules to reflect when data is available; a cutoff alone on event time does not enforce a separate known-time condition. |
+| Use when | Historical event and arrival timestamps both matter. | Building features across related tables with Featuretools and its time index semantics. |
+
+See [Featuretools time
+handling](https://featuretools.alteryx.com/en/stable/getting_started/handling_time.html).
+
 ## Install
 
 From GitHub:

@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Compare knownAt and Featuretools cutoff time handling (closes
+  [\#80](https://github.com/umeshtharukaofficial/knownAt/issues/80)).
+
 - Test distinct counts with missing values (closes
   [\#79](https://github.com/umeshtharukaofficial/knownAt/issues/79)).
 
