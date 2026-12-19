@@ -180,7 +180,17 @@ The minimum shows the lowest observed amount; the maximum highlights peaks.
   `pit_predict_one()` builds features for a single prediction row.
 - **Python**: `pip install knownat` mirrors the R semantics for pandas, with
   DuckDB and Polars backends, streaming, an HTML audit report, data quality
-  checks and a `knownat scan` leakage scanner CLI.
+  checks and a terminal tool: `knownat scan`, `build`, `audit`, `doctor`
+  and `dashboard`.
+
+```bash
+pip install knownat
+knownat scan events.csv --event-time occurred_at --known-time loaded_at --at 2026-01-10
+knownat dashboard events.csv --event-time occurred_at --known-time loaded_at --at 2026-01-10
+```
+
+The dashboard is one offline HTML file: the share of rows an event-time-only
+join would leak, the reporting-delay distribution, and the audit counts.
 
 Scope: in-memory `data.frame`-compatible inputs, compound entity keys and
 multiple views. A `data.table` is accepted without being modified by
@@ -191,8 +201,8 @@ The plan and audit describe the complete build result. Subsetting a
 diagnostic attributes; rebuild after downstream transformations when new
 diagnostics are required.
 
-R calendar-month windows and an R HTML audit report are open good first
-issues. SQL compilation beyond DuckDB is a planned extension.
+R calendar windows (`"1 calendar month"`, `"1 calendar quarter"`) match
+the Python package. An R HTML audit report is an open good first issue. SQL compilation beyond DuckDB is a planned extension.
 
 ## The research behind it
 
