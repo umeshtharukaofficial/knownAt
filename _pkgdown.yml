@@ -26,6 +26,7 @@ reference:
   - title: Diagnostics
     contents:
       - pit_audit
+      - pit_audit_report
       - pit_explain
       - plot.pit_audit
   - title: Data
