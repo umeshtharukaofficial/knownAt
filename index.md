@@ -225,8 +225,27 @@ diagnostic attributes; rebuild after downstream transformations when new
 diagnostics are required.
 
 R calendar windows (`"1 calendar month"`, `"1 calendar quarter"`) match
-the Python package. An R HTML audit report is an open good first issue.
-SQL compilation beyond DuckDB is a planned extension.
+the Python package, and
+[`pit_audit_report()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_audit_report.md)
+writes the HTML audit report from R too. SQL compilation beyond DuckDB
+is a planned extension.
+
+## Contract language
+
+Features can also be written as contracts in `lang/`. The checker
+rejects a feature without `known_time` before any data is touched,
+because that is exactly how temporal leakage gets in:
+
+    feature total_30d {
+      source transactions
+      key customer_id
+      event_time occurred_at
+      known_time loaded_at
+      at prediction_time
+      sum amount window "30 days"
+    }
+
+See `lang/SPEC.md`.
 
 ## The research behind it
 
