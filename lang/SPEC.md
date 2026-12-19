@@ -29,3 +29,11 @@ Rules the checker enforces:
 ## Compile target
 A checked feature compiles to knownat PitFeature code. The runtime then
 enforces the same dual-clock rule on real data.
+
+## Run it (v0.2)
+
+`run_feature(text, source, spine)` parses, checks and executes a
+feature on pandas DataFrames through pit_build. `compile_feature`
+emits the same thing as runnable knownat code: pit_view with both
+clocks, then pit_build. The source name is the DataFrame variable
+name and prediction rows live in a variable named `spine`.
