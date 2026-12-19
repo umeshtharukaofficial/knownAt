@@ -33,3 +33,6 @@ Research = "https://doi.org/10.5281/zenodo.24012991"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/knownat"]
+
+[tool.pytest.ini_options]
+pythonpath = [".."]
