@@ -255,11 +255,15 @@ event_time &gt; t - window       # when a window is supplied</code></pre>
 <li>
 <strong>Revisions and online</strong>: corrected facts supersede earlier versions, and <code><a href="reference/pit_predict_one.html">pit_predict_one()</a></code> builds features for a single prediction row.</li>
 <li>
-<strong>Python</strong>: <code>pip install knownat</code> mirrors the R semantics for pandas, with DuckDB and Polars backends, streaming, an HTML audit report, data quality checks and a <code>knownat scan</code> leakage scanner CLI.</li>
+<strong>Python</strong>: <code>pip install knownat</code> mirrors the R semantics for pandas, with DuckDB and Polars backends, streaming, an HTML audit report, data quality checks and a terminal tool: <code>knownat scan</code>, <code>build</code>, <code>audit</code>, <code>doctor</code> and <code>dashboard</code>.</li>
 </ul>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">pip</span> install knownat</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="ex">knownat</span> scan events.csv <span class="at">--event-time</span> occurred_at <span class="at">--known-time</span> loaded_at <span class="at">--at</span> 2026-01-10</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="ex">knownat</span> dashboard events.csv <span class="at">--event-time</span> occurred_at <span class="at">--known-time</span> loaded_at <span class="at">--at</span> 2026-01-10</span></code></pre></div>
+<p>The dashboard is one offline HTML file: the share of rows an event-time-only join would leak, the reporting-delay distribution, and the audit counts.</p>
 <p>Scope: in-memory <code>data.frame</code>-compatible inputs, compound entity keys and multiple views. A <code>data.table</code> is accepted without being modified by reference; the result is returned as a data-frame subclass.</p>
 <p>The plan and audit describe the complete build result. Subsetting a <code>pit_result</code> therefore returns an ordinary data frame and removes those diagnostic attributes; rebuild after downstream transformations when new diagnostics are required.</p>
-<p>R calendar-month windows and an R HTML audit report are open good first issues. SQL compilation beyond DuckDB is a planned extension.</p>
+<p>R calendar windows (<code>"1 calendar month"</code>, <code>"1 calendar quarter"</code>) match the Python package. An R HTML audit report is an open good first issue. SQL compilation beyond DuckDB is a planned extension.</p>
 </div>
 <div class="section level2">
 <h2 id="the-research-behind-it">The research behind it<a class="anchor" aria-label="anchor" href="#the-research-behind-it"></a>
@@ -309,7 +313,7 @@ event_time &gt; t - window       # when a window is supplied</code></pre>
 <div class="section level2">
 <h2 id="development">Development<a class="anchor" aria-label="anchor" href="#development"></a>
 </h2>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">test</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>CI runs R-CMD-check on macOS, Windows and Ubuntu (R devel, release and oldrel-1), pkgdown, and Python 3.10-3.13. <code>R CMD check --as-cran</code> on the CRAN submission (0.2.1): 0 errors, 0 warnings, 1 NOTE (new submission).</p>
@@ -328,7 +332,7 @@ event_time &gt; t - window       # when a window is supplied</code></pre>
 <h2 id="python">Python<a class="anchor" aria-label="anchor" href="#python"></a>
 </h2>
 <p>A Python port lives in <a href="https://github.com/umeshtharukaofficial/knownAt/tree/main/python" class="external-link"><code>python/</code></a> in this repository:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="ex">pip</span> install knownat</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="ex">pip</span> install knownat</span></code></pre></div>
 <p>It mirrors the R semantics: <code>pit_view</code>, <code>pit_build</code>, <code>pit_sum</code>, <code>pit_mean</code>, <code>pit_count</code>, <code>pit_min</code>, <code>pit_max</code>, <code>pit_first</code> and <code>pit_last</code> for pandas, with the same dual-clock eligibility rule and audit diagnostics.</p>
 </div>
 </div>
