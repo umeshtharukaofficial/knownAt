@@ -5,11 +5,12 @@ new_pit_feature <- function(op, column = NULL, window = NULL, na_rm = TRUE,
     list(
       op = op,
       column = column,
-      window_seconds = parse_duration_seconds(
-        window,
-        arg = "window",
-        allow_null = TRUE
-      ),
+      window_seconds = if (is.null(parse_calendar_months(window))) {
+        parse_duration_seconds(window, arg = "window", allow_null = TRUE)
+      } else {
+        NULL
+      },
+      calendar_months = parse_calendar_months(window),
       na_rm = na_rm,
       tie_by = tie_by
     ),

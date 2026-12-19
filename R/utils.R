@@ -348,3 +348,46 @@ canonical_composite_key <- function(data, cols) {
   parts <- lapply(cols, function(col) canonical_key(data[[col]]))
   do.call(paste, c(parts, sep = "\x1f"))
 }
+
+parse_calendar_months <- function(x) {
+  if (!is.character(x) || length(x) != 1L || is.na(x)) {
+    return(NULL)
+  }
+  text <- tolower(trimws(x))
+  match <- regexec("^([0-9]+)\\s+calendar\\s+(month|months|quarter|quarters|year|years)$",
+                   text, perl = TRUE)
+  parts <- regmatches(text, match)[[1L]]
+  if (length(parts) != 3L) {
+    return(NULL)
+  }
+  n <- as.integer(parts[[2L]])
+  if (is.na(n) || n <= 0L) {
+    knownat_abort("`window` calendar count must be positive.",
+                  class = "knownat_window_error")
+  }
+  unit <- parts[[3L]]
+  if (unit %in% c("quarter", "quarters")) n <- n * 3L
+  if (unit %in% c("year", "years")) n <- n * 12L
+  n
+}
+
+subtract_calendar_months <- function(at_seconds, months) {
+  at <- as.POSIXct(at_seconds, origin = "1970-01-01", tz = "UTC")
+  lt <- as.POSIXlt(at, tz = "UTC")
+  total <- (lt$year * 12L + lt$mon) - months
+  year <- total %/% 12L
+  mon <- total %% 12L
+  day <- lt$mday
+  # clamp to the last day of the target month (Jan 31 minus 1 month is Dec 31,
+  # Mar 31 minus 1 month is Feb 28/29)
+  first_next <- as.POSIXct(sprintf("%04d-%02d-01", year + 1900L + (mon == 11L),
+                                   if (mon == 11L) 1L else mon + 2L),
+                           tz = "UTC")
+  last_day <- as.integer(format(first_next - 86400, "%d", tz = "UTC"))
+  day <- min(day, last_day)
+  out <- as.POSIXct(sprintf("%04d-%02d-%02d %02d:%02d:%02d",
+                            year + 1900L, mon + 1L, day,
+                            lt$hour, lt$min, as.integer(lt$sec)),
+                    tz = "UTC")
+  as.numeric(out)
+}
