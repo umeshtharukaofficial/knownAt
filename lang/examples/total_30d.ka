@@ -1,0 +1,8 @@
+feature total_30d {
+  source transactions
+  key customer_id
+  event_time occurred_at
+  known_time loaded_at
+  at prediction_time
+  sum amount window "30 days"
+}
