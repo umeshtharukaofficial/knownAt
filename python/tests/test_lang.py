@@ -16,7 +16,7 @@ feature total_30d {
 def test_good_feature_compiles():
     feat = check_feature(parse_feature(GOOD))
     assert feat.op == "sum" and feat.window == "30 days"
-    assert "PitFeature('sum'" in compile_feature(feat)
+    assert "pit_sum('amount'" in compile_feature(feat)
 
 
 def test_missing_known_time_is_leakage():
@@ -29,3 +29,42 @@ def test_same_clock_rejected():
     bad = GOOD.replace("loaded_at", "occurred_at")
     with pytest.raises(LangError, match="dual-clock"):
         check_feature(parse_feature(bad))
+
+
+def test_compiled_code_actually_runs():
+    # Regression: v0.1 emitted PitFeature(..., window=...) which the
+    # real PitFeature rejects. Compiled code must run as-is.
+    import pandas as pd
+    transactions = pd.DataFrame({
+        "customer_id": [1, 1],
+        "occurred_at": pd.to_datetime(["2026-01-05", "2026-01-06"]),
+        "loaded_at": pd.to_datetime(["2026-01-12", "2026-01-07"]),
+        "amount": [100.0, 50.0],
+    })
+    spine = pd.DataFrame({
+        "customer_id": [1, 1],
+        "prediction_time": pd.to_datetime(["2026-01-10", "2026-01-25"]),
+    })
+    code = compile_feature(check_feature(parse_feature(GOOD)))
+    ns = {"transactions": transactions, "spine": spine}
+    exec(code, ns)
+    # Jan 10: the 100 was not known yet, only 50 counts.
+    # Jan 25: both known, total 150.
+    assert list(ns["result"]["total_30d"]) == [50.0, 150.0]
+
+
+def test_run_feature_matches_compiled():
+    import pandas as pd
+    from lang import run_feature
+    transactions = pd.DataFrame({
+        "customer_id": [1],
+        "occurred_at": pd.to_datetime(["2026-01-05"]),
+        "loaded_at": pd.to_datetime(["2026-01-12"]),
+        "amount": [100.0],
+    })
+    spine = pd.DataFrame({
+        "customer_id": [1, 1],
+        "prediction_time": pd.to_datetime(["2026-01-10", "2026-01-25"]),
+    })
+    out = run_feature(GOOD, transactions, spine)
+    assert list(out["total_30d"]) == [0.0, 100.0]
