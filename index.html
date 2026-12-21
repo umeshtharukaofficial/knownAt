@@ -259,7 +259,9 @@ event_time &gt; t - window       # when a window is supplied</code></pre>
 </ul>
 <div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">pip</span> install knownat</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="ex">knownat</span> scan events.csv <span class="at">--event-time</span> occurred_at <span class="at">--known-time</span> loaded_at <span class="at">--at</span> 2026-01-10</span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="ex">knownat</span> dashboard events.csv <span class="at">--event-time</span> occurred_at <span class="at">--known-time</span> loaded_at <span class="at">--at</span> 2026-01-10</span></code></pre></div>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="ex">knownat</span> doctor events.csv <span class="at">--event-time</span> occurred_at <span class="at">--known-time</span> loaded_at</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="ex">knownat</span> dashboard events.csv <span class="at">--event-time</span> occurred_at <span class="at">--known-time</span> loaded_at <span class="at">--at</span> 2026-01-10</span></code></pre></div>
+<p>The doctor reports missing timestamps, rows known before they occurred, and the median and maximum reporting delays in days. Inspect these counts before using the file to build features.</p>
 <p>The dashboard is one offline HTML file: the share of rows an event-time-only join would leak, the reporting-delay distribution, and the audit counts.</p>
 <p>Scope: in-memory <code>data.frame</code>-compatible inputs, compound entity keys and multiple views. A <code>data.table</code> is accepted without being modified by reference; the result is returned as a data-frame subclass.</p>
 <p>The plan and audit describe the complete build result. Subsetting a <code>pit_result</code> therefore returns an ordinary data frame and removes those diagnostic attributes; rebuild after downstream transformations when new diagnostics are required.</p>

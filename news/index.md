@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Show the doctor command in the README (closes
+  [\#105](https://github.com/umeshtharukaofficial/knownAt/issues/105)).
+
 - Add a Python example for backfilled lab results (closes
   [\#64](https://github.com/umeshtharukaofficial/knownAt/issues/64)).
 

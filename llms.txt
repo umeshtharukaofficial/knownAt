@@ -208,8 +208,13 @@ peaks.
 ``` bash
 pip install knownat
 knownat scan events.csv --event-time occurred_at --known-time loaded_at --at 2026-01-10
+knownat doctor events.csv --event-time occurred_at --known-time loaded_at
 knownat dashboard events.csv --event-time occurred_at --known-time loaded_at --at 2026-01-10
 ```
+
+The doctor reports missing timestamps, rows known before they occurred,
+and the median and maximum reporting delays in days. Inspect these
+counts before using the file to build features.
 
 The dashboard is one offline HTML file: the share of rows an
 event-time-only join would leak, the reporting-delay distribution, and
