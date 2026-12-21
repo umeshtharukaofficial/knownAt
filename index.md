@@ -36,6 +36,9 @@ fixed: one day means exactly 86,400 seconds for `POSIXct` data.
 
 knownAt demo
 
+[Feast
+comparison](https://umeshtharukaofficial.github.io/knownAt/vignettes/feast-comparison.md)
+
 ## Why two clocks matter
 
 A transaction may happen on Monday but arrive in the warehouse on

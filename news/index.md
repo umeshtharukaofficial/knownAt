@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Add a measured Feast comparison example (closes
+  [\#68](https://github.com/umeshtharukaofficial/knownAt/issues/68)).
+
 - Test recency with empty and missing event clocks in R and Python
   (closes
   [\#65](https://github.com/umeshtharukaofficial/knownAt/issues/65)).
