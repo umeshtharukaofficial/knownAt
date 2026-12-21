@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Test median features for all-missing windows (closes
+  [\#104](https://github.com/umeshtharukaofficial/knownAt/issues/104)).
+
 - Show the doctor command in the README (closes
   [\#105](https://github.com/umeshtharukaofficial/knownAt/issues/105)).
 
