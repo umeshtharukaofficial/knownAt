@@ -26,7 +26,7 @@
 - [`pit_distinct()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_distinct.md)
   : Historical feature specification
 - [`pit_recency()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_recency.md)
-  : Historical feature specification
+  : Define a recency feature (days since last eligible event)
 
 ## tidymodels
 

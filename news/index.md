@@ -2,6 +2,10 @@
 
 ## knownAt (development version)
 
+- Add a runnable example to the R
+  [`pit_recency()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_recency.md)
+  reference.
+
 - Add a FAQ explaining event and known time (closes
   [\#101](https://github.com/umeshtharukaofficial/knownAt/issues/101)).
 
