@@ -78,3 +78,8 @@ def test_cli_check(tmp_path):
     bad = tmp_path / "bad.ka"
     bad.write_text(GOOD.replace("  known_time loaded_at\n", ""))
     assert main(["check", str(bad)]) == 1
+
+
+def test_package_lang_import():
+    from knownat.lang import check_feature, parse_feature
+    assert check_feature(parse_feature(GOOD)).name == "total_30d"
