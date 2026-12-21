@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Test CLI window boundaries (closes
+  [\#99](https://github.com/umeshtharukaofficial/knownAt/issues/99)).
+
 - Add a runnable example to the R
   [`pit_recency()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_recency.md)
   reference.
