@@ -1,5 +1,9 @@
 # knownAt (development version)
 
+* Python 0.3.3: contract language in the package (knownat.lang,
+  knownat check), knownat serve dashboard, R calendar windows and
+  pit_audit_report().
+
 * Add a measured Feast comparison example (closes #68).
 * Test recency with empty and missing event clocks in R and Python (closes #65).
 * Link the changelog from the README (closes #103).
