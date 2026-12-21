@@ -2,6 +2,10 @@
 
 ## knownAt (development version)
 
+- Python 0.3.3: contract language in the package (knownat.lang, knownat
+  check), knownat serve dashboard, R calendar windows and
+  pit_audit_report().
+
 - Add a measured Feast comparison example (closes
   [\#68](https://github.com/umeshtharukaofficial/knownAt/issues/68)).
 
