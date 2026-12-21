@@ -91,6 +91,13 @@ def main(argv=None) -> int:
     check = sub.add_parser("check", help="Check a .ka contract file for leakage")
     check.add_argument("file")
 
+    serve = sub.add_parser("serve", help="Serve the dashboard locally")
+    serve.add_argument("csv")
+    serve.add_argument("--event-time", required=True)
+    serve.add_argument("--known-time", required=True)
+    serve.add_argument("--at", required=True)
+    serve.add_argument("--port", type=int, default=8765)
+
     dash = sub.add_parser("dashboard", help="Write a single-file HTML dashboard")
     dash.add_argument("csv")
     dash.add_argument("--event-time", required=True)
@@ -131,6 +138,9 @@ def main(argv=None) -> int:
                       "run from the knownAt repo", file=sys.stderr)
                 return 2
             return lang_main(["check", args.file])
+        elif args.command == "serve":
+            return serve_dashboard(args.csv, args.event_time,
+                                   args.known_time, args.at, args.port)
         elif args.command == "dashboard":
             page = dashboard_html(pd.read_csv(args.csv), args.event_time,
                                   args.known_time, args.at)
@@ -145,3 +155,29 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def serve_dashboard(csv, event_time, known_time, at, port=8765):
+    """Serve dashboard_html on localhost, re-reading the CSV each request."""
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            page = dashboard_html(pd.read_csv(csv), event_time, known_time, at)
+            body = page.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", port), Handler)
+    print(f"knownat dashboard at http://127.0.0.1:{port}/ (Ctrl+C to stop)")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    return 0
