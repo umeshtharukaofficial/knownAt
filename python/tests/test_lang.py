@@ -68,3 +68,13 @@ def test_run_feature_matches_compiled():
     })
     out = run_feature(GOOD, transactions, spine)
     assert list(out["total_30d"]) == [0.0, 100.0]
+
+
+def test_cli_check(tmp_path):
+    from lang.__main__ import main
+    good = tmp_path / "good.ka"
+    good.write_text(GOOD)
+    assert main(["check", str(good)]) == 0
+    bad = tmp_path / "bad.ka"
+    bad.write_text(GOOD.replace("  known_time loaded_at\n", ""))
+    assert main(["check", str(bad)]) == 1
