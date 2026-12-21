@@ -125,7 +125,7 @@ def main(argv=None) -> int:
             print(json.dumps(result, indent=2, default=str))
         elif args.command == "check":
             try:
-                from lang.__main__ import main as lang_main
+                from .lang.__main__ import main as lang_main
             except ImportError:
                 print("error: contract language not installed; "
                       "run from the knownAt repo", file=sys.stderr)
