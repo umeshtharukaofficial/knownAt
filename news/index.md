@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Link the changelog from the README (closes
+  [\#103](https://github.com/umeshtharukaofficial/knownAt/issues/103)).
+
 - Test CLI window boundaries (closes
   [\#99](https://github.com/umeshtharukaofficial/knownAt/issues/99)).
 

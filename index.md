@@ -10,6 +10,8 @@ MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://umeshtharukaoff
 [![PyPI](https://img.shields.io/pypi/v/knownat.svg)](https://pypi.org/project/knownat/)
 [![Python](https://github.com/umeshtharukaofficial/knownAt/actions/workflows/python-ci.yml/badge.svg)](https://github.com/umeshtharukaofficial/knownAt/actions/workflows/python-ci.yml)
 
+[Changelog](https://umeshtharukaofficial.github.io/knownAt/NEWS.md)
+
 **Your offline metrics are lying to you if your features use facts that
 had not arrived yet.**
 
