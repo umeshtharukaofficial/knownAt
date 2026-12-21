@@ -88,6 +88,9 @@ def main(argv=None) -> int:
     doctor.add_argument("--event-time", required=True)
     doctor.add_argument("--known-time", required=True)
 
+    check = sub.add_parser("check", help="Check a .ka contract file for leakage")
+    check.add_argument("file")
+
     dash = sub.add_parser("dashboard", help="Write a single-file HTML dashboard")
     dash.add_argument("csv")
     dash.add_argument("--event-time", required=True)
@@ -120,6 +123,14 @@ def main(argv=None) -> int:
             result = data_quality(pd.read_csv(args.csv), args.event_time,
                                   args.known_time)
             print(json.dumps(result, indent=2, default=str))
+        elif args.command == "check":
+            try:
+                from lang.__main__ import main as lang_main
+            except ImportError:
+                print("error: contract language not installed; "
+                      "run from the knownAt repo", file=sys.stderr)
+                return 2
+            return lang_main(["check", args.file])
         elif args.command == "dashboard":
             page = dashboard_html(pd.read_csv(args.csv), args.event_time,
                                   args.known_time, args.at)
