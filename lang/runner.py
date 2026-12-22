@@ -5,13 +5,20 @@ knownat's pit_build so a .ka file produces real feature values with
 the same dual-clock eligibility the checker proved.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import pandas as pd
+
 from .checker import check_feature
 from .parser import parse_feature
 
 NO_COLUMN = {"count", "recency"}
 
 
-def run_feature(text, source, spine):
+def run_feature(text: str, source: pd.DataFrame, spine: pd.DataFrame) -> pd.DataFrame:
     """Parse, check and run one feature definition.
 
     ``source`` is the event table named in the definition, ``spine``

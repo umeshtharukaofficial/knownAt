@@ -1,5 +1,7 @@
 # knownAt (development version)
 
+* Annotate the language runner (closes #128).
+
 * Python 0.3.3: contract language in the package (knownat.lang,
   knownat check), knownat serve dashboard, R calendar windows and
   pit_audit_report().
