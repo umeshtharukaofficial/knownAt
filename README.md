@@ -66,6 +66,12 @@ happened; known time is when the system received it. A Monday transaction
 loaded Thursday cannot contribute to a Tuesday prediction. knownAt checks
 both clocks to exclude that late record.
 
+**What does `safety_lag` do?** It subtracts a fixed duration from each
+prediction time when checking known time. With `safety_lag = "2 days"`,
+a record must have been known at least two days before the prediction.
+Choose a lag that reflects your data's availability delay; use zero when
+known time already captures the full delay.
+
 ## Install
 
 From GitHub:
