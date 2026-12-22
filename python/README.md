@@ -125,6 +125,33 @@ print(result["lab"].tolist())  # [10, 20]
 
 The January 3 result is unavailable on January 10, so only the earlier
 measurement is used for that prediction.
+## Streaming example: records arriving one at a time
+
+When records arrive one at a time, append each one and rebuild the features. A late record updates the features only for prediction times at or after its `known_time`:
+
+```python
+import pandas as pd
+from knownat import pit_view, pit_build, pit_sum, pit_count
+
+rows = []
+for record in [
+    {"id": 1, "event_time": "2026-01-01", "known_time": "2026-01-02", "amount": 10.0},
+    {"id": 1, "event_time": "2026-01-05", "known_time": "2026-01-12", "amount": 20.0},
+]:
+    rows.append(record)  # one record arrives
+    events = pd.DataFrame(rows)
+    events[["event_time", "known_time"]] = events[["event_time", "known_time"]].apply(pd.to_datetime)
+    view = pit_view(events, key="id", event_time="event_time", known_time="known_time")
+    spine = pd.DataFrame({"id": [1, 1], "at": pd.to_datetime(["2026-01-10", "2026-01-12"])})
+    result = pit_build(spine, view, at="at", features={
+        "total": pit_sum("amount"),
+        "n": pit_count(),
+    })
+    print(result[["at", "total", "n"]])
+# After the first record: total is 10 on both dates.
+# After the late record arrives: total stays 10 on Jan 10 and becomes 30 on Jan 12.
+```
+
 ## DuckDB
 
 Install the optional backend with `pip install 'knownat[duckdb]'`.
