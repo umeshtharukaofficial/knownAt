@@ -37,3 +37,32 @@ feature on pandas DataFrames through pit_build. `compile_feature`
 emits the same thing as runnable knownat code: pit_view with both
 clocks, then pit_build. The source name is the DataFrame variable
 name and prediction rows live in a variable named `spine`.
+
+For example, with pandas DataFrames `transactions` and `spine`:
+    
+```python
+import pandas as pd
+from lang import run_feature
+
+transactions = pd.DataFrame({
+    "customer_id": [1], "occurred_at": pd.to_datetime(["2026-01-05"]),
+    "loaded_at": pd.to_datetime(["2026-01-12"]), "amount": [100.0],
+})
+spine = pd.DataFrame({
+    "customer_id": [1], "prediction_time": pd.to_datetime(["2026-01-10"]),
+})
+text = '''feature total_30d {
+  source transactions
+  key customer_id
+  event_time occurred_at
+  known_time loaded_at
+  at prediction_time
+  sum amount window "30 days"
+}'''
+result = run_feature(text, transactions, spine)
+assert result["total_30d"].iloc[0] == 0
+```
+
+The result adds a feature column to the spine. Invalid contracts raise
+`LangError` before execution; missing data columns can also raise an error
+during execution.
