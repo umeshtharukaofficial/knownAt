@@ -83,3 +83,9 @@ def test_cli_check(tmp_path):
 def test_package_lang_import():
     from knownat.lang import check_feature, parse_feature
     assert check_feature(parse_feature(GOOD)).name == "total_30d"
+
+
+def test_unknown_contract_line_is_reported():
+    bad = GOOD.replace("  key customer_id", "  mystery customer_id")
+    with pytest.raises(LangError, match="unknown line: 'mystery customer_id'"):
+        parse_feature(bad)
