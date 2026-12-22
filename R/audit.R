@@ -259,6 +259,14 @@ html_escape <- function(x) {
 #' @param file Output HTML file path.
 #' @param title Report title.
 #' @return Invisibly, the file path.
+#' @examples
+#' events <- data.frame(id = 1L, event = as.Date("2026-01-01"),
+#'                      known = as.Date("2026-01-02"))
+#' view <- pit_view(events, id, event, known)
+#' report <- tempfile(fileext = ".html")
+#' pit_audit_report(view, report)
+#' file.exists(report)
+#' unlink(report)
 #' @export
 pit_audit_report <- function(x, file, title = "knownAt audit report") {
   audit <- if (inherits(x, "pit_audit")) x else pit_audit(x)
